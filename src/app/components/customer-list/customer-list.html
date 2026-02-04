@@ -1,0 +1,52 @@
+<div class="mat-container">
+  <h2>Customers</h2>
+
+  <table mat-table [dataSource]="customers" class="mat-elevation-z8">
+
+    <!-- ID -->
+    <ng-container matColumnDef="sn">
+  <th mat-header-cell *matHeaderCellDef>#</th>
+  <td mat-cell *matCellDef="let row; let i = index">{{ i + 1 }}</td>
+</ng-container>
+
+<ng-container matColumnDef="id"  style="display: none;">
+  <td mat-cell *matCellDef="let c">{{ c.id }}</td>
+</ng-container>
+    <!-- Name -->
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>Name</th>
+      <td mat-cell *matCellDef="let c">{{ c.firstName }} {{ c.lastName }}</td>
+    </ng-container>
+
+    <!-- Email -->
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef>Email</th>
+      <td mat-cell *matCellDef="let c">{{ c.email }}</td>
+    </ng-container>
+
+    <!-- Phone -->
+    <ng-container matColumnDef="phone">
+      <th mat-header-cell *matHeaderCellDef>Phone</th>
+      <td mat-cell *matCellDef="let c">{{ c.phone }}</td>
+    </ng-container>
+
+    <!-- Actions -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>Actions</th>
+      <td mat-cell *matCellDef="let c">
+        <button mat-icon-button color="primary"
+                (click)="editCustomer(c)">
+          <mat-icon>edit</mat-icon>
+        </button>
+
+        <button mat-icon-button color="warn"
+                (click)="deleteCustomer(c.id!)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>
